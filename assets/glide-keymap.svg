@@ -22,7 +22,7 @@
   <!-- row 0 -->
   <rect class="k" x="150" y="24" width="64" height="52" rx="8"/>
   <text class="cc" x="182" y="52" style="font-size:22px">`</text>
-  <text class="rl" x="182" y="65" style="font-size:9px">exit (hold)</text>
+  <text class="rl" x="182" y="65" style="font-size:9px">restart (hold)</text>
   <rect class="n" x="220" y="24" width="64" height="52" rx="8"/><text class="nc" x="252" y="57">1</text>
   <rect class="n" x="290" y="24" width="64" height="52" rx="8"/><text class="nc" x="322" y="57">2</text>
   <rect class="n" x="360" y="24" width="64" height="52" rx="8"/><text class="nc" x="392" y="57">3</text>

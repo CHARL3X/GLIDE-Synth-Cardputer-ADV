@@ -8,6 +8,10 @@
 Firmware for the M5Stack Cardputer, original (v1.1) and ADV. By **[CHARL3X](https://github.com/CHARL3X)**.
 
 <p align="center">
+  <img src="assets/glide-hero.jpg" alt="A Cardputer running GLIDE, drawn as a glowing x-ray: the play screen, the scope and every key lit" width="100%">
+</p>
+
+<p align="center">
   <a href="https://discord.gg/uRcuJGCeHG">
     <img src="https://img.shields.io/badge/Discord-join%20the%20server-5865F2?logo=discord&logoColor=white&style=for-the-badge" alt="Join the GLIDE Discord">
   </a>
@@ -20,27 +24,31 @@ Firmware for the M5Stack Cardputer, original (v1.1) and ADV. By **[CHARL3X](http
 ### See it in action
 
 <p align="center">
-  <a href="https://www.youtube.com/shorts/P5bjekoP5wY">
-    <img src="https://img.youtube.com/vi/P5bjekoP5wY/hqdefault.jpg" alt="Watch GLIDE in action" width="300">
-  </a>
-  <br><em><a href="https://www.youtube.com/shorts/P5bjekoP5wY">Watch the demo</a></em>
-</p>
-
-<p align="center">
-  <a href="https://www.youtube.com/shorts/tIkbVL5VmnQ">
-    <img src="https://img.youtube.com/vi/tIkbVL5VmnQ/hqdefault.jpg" alt="Watch more GLIDE" width="300">
-  </a>
-  <br><em><a href="https://www.youtube.com/shorts/tIkbVL5VmnQ">Watch another demo</a></em>
+  <a href="https://www.youtube.com/shorts/P5bjekoP5wY"><img src="https://img.youtube.com/vi/P5bjekoP5wY/hqdefault.jpg" alt="Watch the GLIDE demo" width="300"></a>
+  <a href="https://www.youtube.com/shorts/tIkbVL5VmnQ"><img src="https://img.youtube.com/vi/tIkbVL5VmnQ/hqdefault.jpg" alt="Watch another GLIDE demo" width="300"></a>
+  <br><em><a href="https://www.youtube.com/shorts/P5bjekoP5wY">Watch the demo</a> · <a href="https://www.youtube.com/shorts/tIkbVL5VmnQ">and another</a></em>
 </p>
 
 GLIDE plays like a fretless string instrument. The key rows are tuned like strings and notes glide between pitches instead of snapping, so you can slide whole chords around and bend into notes right on the keyboard.
 
-And **no two GLIDEs sound alike.** The sounds come from a generative engine: you roll them, evolve them, and keep the ones that hit. Every roll commits to a character first (a pluck, a bell, a pad, an acid squelch, a wobble bass) and then paints inside that character's bounds, so a fresh sound is always playable. The engine also seeds two of your ten slots from a number only your device has, which means your unit sounds like no one else's before you have touched a single setting. This is not an instrument where everyone who owns one sounds the same. That's the point.
+And **no two GLIDEs sound alike.** The sounds come from a generative engine: you roll them, evolve them, and keep the ones that hit. Every roll commits to a character first (a pluck, a bell, a pad, an acid squelch, a wobble bass) and then paints inside that character's bounds, so a fresh sound is always playable. This is not an instrument where everyone who owns one sounds the same. That's the point.
 
 <p align="center">
   <a href="https://buymeacoffee.com/charl3x">
     <img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy me a coffee" width="200">
   </a>
+</p>
+
+### At a glance
+
+<p align="center">
+  <img src="assets/glide-card-slide.jpg" alt="It slides: hold a key, tap another on the same row, and the note glides between them. Each row is a string." width="32%">
+  <img src="assets/glide-card-autokey.jpg" alt="Play along with anything: hold fn+k, GLIDE hears the key and tempo, then retunes" width="32%">
+  <img src="assets/glide-card-roll.jpg" alt="A new sound, every tap: Randomize picks a character, then lands a named, playable sound" width="32%">
+</p>
+<p align="center">
+  <img src="assets/glide-card-tilt.jpg" alt="Tilt it to play it: lean to morph one sound into another, rock it for vibrato" width="32%">
+  <img src="assets/glide-card-keys.jpg" alt="Four rows, four strings: the keyboard laid out like a string instrument, tuned so there is no wrong note" width="32%">
 </p>
 
 Two more headline features:
@@ -138,6 +146,9 @@ Everything past that (the looper's overdub stack, the auto-progression, the mod 
 - **Ten new kinds of sound.** Randomize can now roll mallets, electric piano, glass, reed, flute, sitar, swells, tape, phase sweeps and hard-sync leads. *Roll family*, right above Randomize, keeps it in the family you pick.
 - **Oscillator color.** FM, FM bell, Casio CZ style phase distortion, a wavefolder, hard sync and ring mod, with depth that follows each note's envelope (Advanced, settings → TONE).
 - **Even volume.** Every sound sits at the same loudness on the speaker, so quiet plucks, bells and low notes come through (settings → SYSTEM).
+<details>
+<summary>Earlier</summary>
+
 - **Two modes, Basic and Advanced.** A new GLIDE starts in **Basic**: the essentials, every key doing one job, everything you can do named on the screen. **Advanced** is Basic plus chord mode, harmony, the live sound knobs, effects and modulation. Switch any time on the first row of settings; switching never loses a sound or a setting. An updated unit asks which you want the first time it starts.
 - **Chord mode.** `fn`+`c` (Advanced) makes every key play its whole chord, always in key. On the chromatic scale the bottom row picks the chord by hand: major, minor, sevenths, diminished, augmented.
 - **A loop pedal that keeps time.** Tap `alt` and the metronome counts you in; the loop closes on the bar line, and the click and the loop share one clock, so a take never drifts. In chord mode it records whole chords.
@@ -150,6 +161,8 @@ Everything past that (the looper's overdub stack, the auto-progression, the mod 
 - **Archetype-driven sound generation.** Randomize now picks a *character* first (pluck, bell, pad, bass, acid, lead, brass, chip, or wild), then paints inside its bounds: real variety per roll, with guardrails so a roll is never dead, blown out, or warbling off-key.
 - **Tilt morph (synth blend).** Map tilt to blend continuously between two sounds as you lean the device back and forth.
 - **Loop snap.** The looper locks its length to the jam clock, so your loop and the auto-progression share one beat instead of drifting apart.
+
+</details>
 
 ## Going deeper
 
