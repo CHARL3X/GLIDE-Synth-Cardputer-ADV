@@ -13,7 +13,7 @@ Everything the instrument does and how to play it. For install and the five-minu
  `     restart (HOLD ~0.7s)  fn (hold)    quick-edit layer (Basic: sound picker)
  tab   settings             shift (hold) momentary chromatic
  ctrl/opt volume -/+ (left thumb)        alt loop pedal (left thumb)
-                                         (tap rec/play/dub, hold clear, fn+alt undo)
+ shift+ctrl/opt jam volume -/+           (tap rec/play/dub, hold clear, fn+alt undo)
  - / =    octave -/+          G0 (RIGHT trigger, top edge) = trigger macro (wah)
 
  fn + q..p         : switch between the ten sounds, live
@@ -124,7 +124,7 @@ Under the hood every sound rides five engine character-makers: a paraphonic **fi
 
 ## Tilt
 
-The gyro debate, resolved as agreed, then promoted, because in practice it's fantastic. Tilt is an *assignable* effects modulator, toggled with `enter`, and **never pitch bend** (nobody wants to lean the instrument over again).
+The gyro debate, resolved as agreed, then promoted, because in practice it's fantastic. Tilt is an *assignable* effects modulator, toggled with `enter`, and **never pitch bend unless you ask for it** (nobody wants to lean the instrument over again).
 
 <p align="center">
   <img src="../assets/glide-tilt.svg" alt="Tilt: lean the device forward and back to morph between the live sound and the last one; left and right adds vibrato; enter toggles; never pitch bend" width="100%">
@@ -138,6 +138,7 @@ The gyro debate, resolved as agreed, then promoted, because in practice it's fan
 - **Hold `enter`** to freeze tilt where it is (the HUD says *latched*). Lean into a blend or a wah, hold, then set the device down and play with both hands. Hold again and tilt goes live.
 - **Morph time** (settings, Advanced; off or 50 ms to 2 s, 300 ms out of the box): how long a sound switch takes to glide into the new sound, and how fast a G0 *synth morph* sweeps. *Off* snaps.
 - **Center calibration** (settings → *Tilt center*): "flat" becomes wherever *you* hold the thing, not wherever gravity says. Set it while holding the device in playing position.
+- **Tilt to pitch** (Advanced). A last tilt route, **pitch**, bends the notes you play as you lean (up to about two semitones at full depth, both ways). A small lean does nothing, so normal handling stays in tune, and the chords never bend. It is never on unless you choose it: Settings, **Tilt f/b route** (or **Tilt l/r route**), step forward past *morph*. No sound turns it on, and saving a sound never stores it. In Studio it is **PITCH**, last on the TILT card.
 
 ## The layering jam (drones)
 
@@ -208,6 +209,7 @@ Once the backing is looping, you don't want to be stuck in its octave or its sou
 - **Different register.** Shift octave (or even change key/scale) and only your **solo** moves. The progression keeps looping in the register and key it was built in. Build a progression, then shift the solo wherever it sings over it.
 - **Different sound.** Switch patches (`fn`+letter) over a running jam and the backing freezes onto the sound it was playing while the new patch becomes your solo voice. Lay down an Organ progression, flip to Crisp Horn, and wail over it. The organ keeps holding. A steel-blue **`SOLO`** badge in the top bar (and on the sound card as you switch) tells you the split is engaged.
 - **Their own voice, a shared room.** The backing and the solo each keep their own oscillator, filter, envelope, and drive, but they wash into one shared reverb/delay space (the solo patch's), so the whole thing sits together instead of sounding like two unrelated machines.
+- **Its own volume.** `shift`+`ctrl`/`opt` turns the jam up or down on its own: the drones, the chords, the arp, the loop, and Studio's backing tracks. Plain `ctrl`/`opt` still turn everything, or just your solo once the split is on (the card reads **SOLO VOL**). The jam level works with or without the split, so you can set the backing quiet before you start, and settings → JAM / BACKING → *Jam volume* keeps it between sessions. If a jam starts below full level, the screen says so once.
 - **`bksp` (panic)** clears the jam and drops the split. The next sound switch goes back to changing everything, as normal.
 
 No new gesture to learn. Start the jam, then change your sound. The split appears when you need it and disappears when the jam's gone.
@@ -223,9 +225,9 @@ One tempo (the *Tempo*) drives both the progression and the echo. Two things mak
 
 The whole **send-FX rack is live on-device** (settings → EFFECTS, Advanced): *Chorus*, *Delay send / time / sync / feedback*, *Reverb send / size*. Dial the space to taste and `fn`+`shift`+letter saves it with the slot, like every other sound parameter. The effects were the one thing you couldn't reach before. Now nothing about the sound is off-limits.
 
-## USB MIDI (beta, its own download)
+## USB MIDI
 
-GLIDE can speak MIDI over its USB-C port. It comes as a second file on the release page, **`GLIDE-MIDI.bin`**, next to the normal `GLIDE.bin`; Launcher's OTA list keeps installing the normal one, so MIDI is something you choose. Install it from the card like any update (copy it to `/apps/`, delete the installed GLIDE in Launcher, install the new one); to go back, do the same with `GLIDE.bin`. Your sounds, settings and SD library carry over both ways. The splash reads **MIDI BETA**.
+GLIDE speaks MIDI over its USB-C port. Since 4.0 it is part of GLIDE itself: the one `GLIDE.bin`, from Launcher's OTA list or the card, has it. (In 3.9 it was a separate beta download, `GLIDE-MIDI.bin`; that file is retired.)
 
 Plug GLIDE into a computer, a phone, or a USB MIDI host box and it shows up as **GLIDE**. Plugging straight into another synth's USB port usually won't work, since one side has to be the host.
 
@@ -233,10 +235,211 @@ Plug GLIDE into a computer, a phone, or a USB MIDI host box and it shows up as *
 - **Clock in.** Send GLIDE clock and its tempo follows: the click, the progression, the arp and the synced echo all lock to it. While it follows, GLIDE sends no clock of its own, so nothing loops back. A Start from your sequencer lines a running progression up to the nearest beat.
 - **Notes in.** Play GLIDE's current sound from a keyboard or a DAW, up to six notes at once. With the scale lock on, notes snap into GLIDE's key. Velocity sets the level. Pitch bend bends GLIDE by up to 2 semitones.
 - **Notes out.** What you play on GLIDE goes out as notes: the keys, chord mode and harmony. GLIDE's slides re-strike at each new semitone, since MIDI notes can't slide. The drones and the loop pedal stay inside GLIDE.
-- **Tilt out.** With tilt on, leaning forward and back sends the mod wheel (CC 1).
+- **Tilt out.** Leaning forward and back sends the mod wheel (CC 1), and leaning left and right sends CC 16 (64 is level). Both go out whether tilt is on or off, so a DAW sees the gesture either way.
 - **Settings** (Advanced), at the bottom of SYSTEM: *MIDI in ch* (all, or 1 to 16), *MIDI out ch* (1 to 16), and *MIDI*, which shows the clock direction and how many notes went each way. Press `,` or `/` on it to send all notes off.
 
-To make room for USB, the MIDI build's loop pedal holds about a third as many notes as the normal build (still a minute or more of playing), and undo keeps 8 steps instead of 16.
+To make room for USB, the loop pedal holds about two thirds as many notes as it did before 4.0 (still well over a minute of playing), and undo keeps 8 steps instead of 16.
+
+## GLIDE Studio
+
+GLIDE Studio is the at-home half of GLIDE: free, in Chrome or Edge on a computer, at **studio.atomiccreations.co**. Everything below needs a GLIDE on 4.0 plugged in, except **Demo**.
+
+### Opening Studio
+
+1. Plug GLIDE in with the USB-C cable from its box. (Another cable works if
+   it carries data: a charge-only cable powers GLIDE but Studio sees nothing.)
+2. Open **studio.atomiccreations.co/app/** in Chrome or Edge. Chrome or Edge on a computer. Not Safari or Firefox; phones are untested, and updating cannot work on one.
+3. Allow MIDI when the browser asks. The pill at the top says **LINKED**
+   within a few seconds and the knobs wake up.
+
+No GLIDE to hand? Press **Demo**: made-up notes and a virtual unit, silent
+(GLIDE makes the sound, not the computer). Demo includes a backing track,
+silent too, with its chords on the tape, and a six-step tour of Studio.
+
+On a small screen Studio switches to three tabs: **Sound**, **Tape** and
+**Panel**. Everything in the top strip is also in the menu (the button left of
+the X). **Keys and gestures** in the menu, or the `?` key, lists every shortcut.
+
+**Playing from the computer.** The Z and Q rows of the computer keyboard play
+GLIDE too. With GLIDE's scale lock on, they play the steps of GLIDE's scale, an
+octave apart, like the unit's own keys, and the keyboard on screen shows only
+that scale's notes. With the lock off, or on Chromatic, they play like a piano.
+
+### Backing tracks
+
+The **Backing tracks** panel sits above Clips. Press play on a track and GLIDE
+plays its chords itself, on a sound of their own, while you play anything on
+top. Your keys switch to a scale that fits the track (a pentatonic, or the
+blues scale on the 12-bar), so there are no wrong notes. **Stop** ends the
+track and gives GLIDE its own key and scale back. Pressing bksp (panic) on
+GLIDE ends the track too.
+
+There are 13 tracks: pop, ballad, classical, a waltz in 3, jazz, a 12-bar
+blues, rock, funk, synthwave, cinematic, lo-fi and dance. The playing track
+spells its chords in its key (G D Em C).
+
+- **Key**: *its own* plays each track in the key it was written in; pick any of
+  the twelve keys to play every track there. Changing the key restarts the
+  track in it.
+- **Chords on**: the sound GLIDE plays the chords with. *Pad* (the default),
+  *Your sound* (the live sound) or *Rolled* (a fresh sound, rolled for the
+  chords). Your own playing keeps the live sound either way.
+- **Chords level**: how loud the chords play, apart from you. Your own
+  level is the **VOL** knob in the rack. Until you move it, the chords start
+  at your level, as before; once moved, Studio keeps it for every track.
+- The dice beside **Stop** rolls a new sound for the chords and keeps the
+  track going.
+- **Sort**: by style, tempo or key.
+
+Nothing about a track is saved on GLIDE: your own key, tempo and chord
+settings come back when it stops. The chords are simple ones from the key.
+
+### A backing track from your phrase
+
+Play a line, select it on the tape (or leave the last 4 bars as they are), and
+press **From my phrase** in Backing tracks. Studio suggests up to four chord
+progressions that fit the notes: closest fit, smooth, moodier and fewer
+changes, each with its chord names and how much of the phrase it covers. The
+key is the one of the backing track you played over, or one Studio reads from
+your notes, and it says which. Tap one and GLIDE plays it like any track,
+with your keys on the key's full scale so every note of your phrase still
+plays. **Keep** saves it with the tracks on this computer (and in backups).
+
+### Picking a sound from GLIDE's slots
+
+Click the sound's name under **LIVE SOUND** at the top: the list shows GLIDE's
+ten slots by name. Click one and GLIDE loads it as the live sound.
+
+### The knobs
+
+Every setting of the live sound, grouped like the unit's own settings.
+Turn one while you play and you hear it at once. **Roll** rolls a new sound on
+the unit, **Undo** and **Redo** step through the unit's own sound history, and
+**Keep** saves the live sound on this computer (Sounds on this computer).
+**Save .gpat** writes the sound as a file for the SD card library; **Load a
+sound** (menu, Sound) sends a `.gpat` or a sound card to the unit.
+
+A strip over the rack names every section (01 OSC to 08 BAY): the ones on
+screen are lit, and a click jumps to one. Double-click a section's name to
+give it the full width and first place; double-click again (or its x) to put
+it back. Studio remembers this on this computer.
+
+**Mutate**: hold Shift and click **Roll** (or menu, Sound, **Mutate**) for a
+close cousin of the live sound instead of a new one. One **Undo** takes it
+back. After Roll, Mutate, a load or Undo, each knob that moved shows for a
+moment where it was.
+
+**Variations**: the **Variations** button in the top bar (or menu, Sound,
+**Variations**) grows eight new sounds from the live one. Press **Make 8
+variations**: they sit in a ring around **Your sound**. Play GLIDE and click a
+square to hear it on the unit. **More like this** grows eight more from the one
+you picked; Shift-click a second square and the button becomes **Mix these
+two**. **Use this sound** finishes with the one you are hearing, and **Undo**
+still goes back. Nothing is lost along the way.
+**Wander** is one switch below it: while it is on, the sound slowly changes by
+itself as you play. Press **Roll** or turn a knob on GLIDE and it stops.
+
+### Sounds
+
+The Sounds panel lists your kept sounds, then the 19 built-in sounds, then
+**First Light**, 22 new sounds made for Studio: keys, bells, mallets, a pad,
+strings, basses, acid, slide leads, a flute, organ, a horn, a house stab and
+pizzicato. Hover one for a line about it. Click any sound
+to send it to GLIDE. Built-in and First Light sounds are
+read-only and live in Studio, not on the SD card; **Keep** or **Save .gpat**
+holds on to one.
+
+Type in **find: name or tag** to narrow the list. Each sound shows a few tags
+worked out from its own settings (the wave, the filter, bright or dark, pluck,
+swell or pad, wide, moving, gritty and so on); click a tag to find others like
+it. Star a sound and it sits at the top (the stars stay in this browser).
+
+### The tape
+
+Everything you play is on the tape, all the time, with no record button.
+Drag to select, drag a note to move it, **Quantize**, **Delete**, **Undo**.
+**Clip it** keeps the selection as a clip.
+
+The buttons beside the tape's clock work like any player: skip back (the
+start of this session; press again for the one before), back a bar,
+**Play / Pause** (Space), **Stop** (Esc), forward a bar, skip forward (the
+next session, then live). **Play** plays what you last pointed at, and the
+button says which: **Play selection**, **Play range** (looped), **Play** (from
+the playhead), or, live with nothing placed, **Replay last** (your last
+phrase). It goes back to GLIDE, slides and all, in exactly the notes you
+played, whatever key GLIDE is in now. **Pause** keeps your place and Space
+carries on; **Stop** goes back to where play started; **Shift+Space** plays
+again from there. Jump while playing (the bar buttons, the arrow keys, a click
+or drag on the ruler) and play carries on from the new spot. Stopped, a
+double-click on the ruler or empty tape plays from there. **Enter** brings the
+playhead into view.
+
+**Add .mid** (or drop a MIDI file on the window): each of its tracks becomes a
+clip. Put clips in a row with **+** and **Arrange**
+plays them end to end and exports them as one MIDI file (**.mid**).
+
+**Playing over a backing track.** While a backing track plays, the tape marks
+each chord where it fell, with its name behind your notes. Select a phrase you
+played over it and press **Play**: the backing starts again on the chord that
+was playing, so the notes may wait up to one chord for it to come in. A
+**Backing** button appears beside **Play** for takes like this; it is on by
+default, and pressing it plays your notes alone. A clip kept from such a take
+keeps its chords, **Arrange** plays each part's chords with it, and the
+**.mid** export carries the chords on MIDI channel 2. If the chords were on
+*Rolled*, a replay rolls the very same chord sound.
+Takes recorded before this update have no chords on the tape.
+
+### Sharing: sound links, sound cards and take cards
+
+**Copy a sound link** (menu, Sound) puts the live sound inside a link. The
+sound is in the link itself; nothing is uploaded. Open the link in Studio and
+a card asks first: **Load onto GLIDE**, **Keep** or **Not now**. A sound never
+loads by itself, and a link cut short says so.
+
+**Card** on the tape saves a take card: a square picture of the selected
+take, with its notes, chords, key, tempo, sound and backing track, that
+carries the notes. Drop it on Studio and it comes back as a clip.
+
+**Save a sound card** (menu, Sound) makes a picture of the live sound. Drop it
+back on Studio and the sound comes back exactly. Some sites shrink or re-save
+pictures, which removes the sound (or the notes) inside; Studio says so when
+that happened.
+
+### Show: a light show of what you play
+
+**Show** in the top bar opens a laser light show of everything you play, in
+its own window: put it on a second screen, or beside Studio. **SCENE** (or the
+S key) steps through six scenes, HIGHWAY, RIDGE, TUNNEL, HARP, GLYPH and SCOPE,
+and **COLOUR** (C) through the palettes. Tilt and vibrato show in every scene.
+**FULL SCREEN** fills the screen, made to be filmed.
+
+### Your data
+
+The tape, clips, backing chords and kept sounds live in this browser on this
+computer. **Back up everything** (menu, Your data) saves them to one file;
+**Restore a backup** adds one back without overwriting anything. Use it to
+move to another computer or browser.
+
+### Updating GLIDE from Studio
+
+When a newer GLIDE is out, a dot appears on the menu button. Menu, **Your
+GLIDE**, **Update GLIDE**, then **Update**. The first time on a computer the
+browser asks which device to use: click **GLIDE** (it may be listed
+as "USB JTAG/serial debug unit"), then **Connect**. Studio then:
+
+1. saves a backup of the unit's settings on this computer,
+2. writes the new GLIDE (keep the cable in),
+3. checks every byte, restarts GLIDE, and says "Done. GLIDE is running the
+   new version. Your sounds and settings are as they were."
+
+It takes about a minute. GLIDE's own space is written, and Launcher too if
+it is out of date (Studio says which). Your other apps, your sounds and your
+settings stay as they are. If GLIDE's screen is on and Studio has not linked,
+unplug it and plug it back in: some computers need that after an update. If
+your GLIDE already has that version, Studio says so (and offers
+**Reinstall**, which repairs a unit that misbehaves).
+
+Updating needs Chrome or Edge on a computer. Not Safari or Firefox; phones are untested, and updating cannot work on one.
 
 ## The modulation matrix (Advanced)
 
@@ -388,7 +591,7 @@ Every other row below, and everything on `fn`+`1`..`0`, is Advanced.
 | arp swing | 50-75% (straight, light, shuffle, heavy) | 50% | settings (JAM) |
 | loop snap | off / beat / bar | bar | settings |
 | octave keys | sweep (glide) / re-strike | sweep | settings |
-| trigger action / depth / mode | muffle, brighten, pitch dive, drive grit, synth morph, wah, gate, trill, harmony / 0-100% / momentary, latch | wah / 70% / latch | settings (right trigger, G0) |
+| trigger action / depth / mode | muffle, brighten, pitch dive, drive grit, synth morph, wah, gate, trill, harmony / 0-100% / momentary, latch | wah / 100% / latch | settings (right trigger, G0) |
 | sound slots | 10 (q=GLIDE, w=ACID, e..i curated, o/p generative per device) | curated + 2 rolled | fn+q..p, fn+shift+q..p |
 | generate | randomize / mutate (+amount) / undo-redo / init / re-roll bank | live | settings (CREATE) |
 | roll family | any / one of the 26 families | any (resets at power-off) | settings (CREATE) |
@@ -404,6 +607,7 @@ Every other row below, and everything on `fn`+`1`..`0`, is Advanced.
 | mod envelope (atk / dec) | 1 ms-2 s / 10 ms-4 s | 10 ms / 300 ms | settings, saved in sound (a mod-matrix source) |
 | tap tempo | 40-240 bpm, tapped | live | `\` key, settings |
 | metronome | on/off + 0-100% volume | off / 60% | fn+`\`, fn+ctrl/opt, settings |
+| jam volume | 0-100% (the backing on its own) | 100% | shift+ctrl/opt, settings (JAM / BACKING), Studio's Chords level |
 | tilt feel | morph + vibrato / filter + vibrato / swell + vibrato / vibrato only (or *custom*) | morph + vibrato | settings |
 | tilt map | global (follows your hands) / per sound | global | settings |
 | tilt routing (f/b + l/r) | off / cutoff / vibrato / volume / morph | Morph f/b + vibrato l/r | settings; enter cycles off / f/b / both, hold enter latches |
@@ -480,7 +684,7 @@ Settings → SYSTEM also keeps the **odometer**: a quiet lifetime count of the n
 
 - settings → *Sound reset*: current slot back to factory
 - settings → *Reset defaults*: all settings back to factory (saved sounds kept)
-- **press and hold backspace during the boot splash:** full factory reset: settings and the ten slots (the card files too, so the reset means what it says), while your `/glide` library on the card is never touched. Hold it through the red confirm bar (~1.5 s); release at any point cancels. Deliberate on purpose, since a stray tap used to wipe people's sessions. It has to be a press made *during* the splash and then sustained; the ADV's keyboard chip is event-driven and can't see a key held from power-on. If device storage is truly wedged it escalates to erasing and rebuilding the whole shared partition (your two generative slots keep their identity, and the odometer rides across); other apps' settings and the Launcher's saved Wi-Fi networks are cleared with it and rebuild their defaults on next use. Day to day you should never need this; storage looks after itself.
+- **press and hold backspace during the boot splash:** full factory reset: settings and the ten slots (the card files too, so the reset means what it says), while your `/glide` library on the card is never touched. GLIDE then starts over like a new unit: the tour runs again from the top, the one-time tips come back, and it starts in Basic (*Reset defaults* in settings keeps all of those). Hold it through the red confirm bar (~1.5 s); release at any point cancels. Deliberate on purpose, since a stray tap used to wipe people's sessions. It has to be a press made *during* the splash and then sustained; the ADV's keyboard chip is event-driven and can't see a key held from power-on. If device storage is truly wedged it escalates to erasing and rebuilding the whole shared partition (your two generative slots keep their identity, and the odometer rides across); other apps' settings and the Launcher's saved Wi-Fi networks are cleared with it and rebuild their defaults on next use. Day to day you should never need this; storage looks after itself.
 
 ---
 

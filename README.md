@@ -79,6 +79,43 @@ A newer `GLIDE.bin` sitting on the card **does nothing on its own**: the copy th
 
 - **Card.** [Download the latest `GLIDE.bin`](https://github.com/CHARL3X/GLIDE-Synth-Cardputer-ADV/releases/latest/download/GLIDE.bin), put it in `/apps/`, then **delete the installed GLIDE in Launcher first** and install the new one from `SD` → `apps`. Launcher *adds* an app rather than replacing it, so skipping the delete leaves you with two GLIDE tiles and only the splash version number to tell them apart. The illustrated walkthrough is in **[docs/updating.md](docs/updating.md)** ([printable PDF](docs/guides/GLIDE-Updating.pdf); there's a [playing guide](docs/guides/GLIDE-Playing.pdf) too, and a [one-page card](docs/guides/GLIDE-Card.pdf) that fits both on a single sheet).
 - **OTA through Launcher.** Press `esc` (or any key) on Launcher's start screen, open **OTA**, connect to your WiFi, and find **GLIDE** in the list. Launcher fetches and installs it with no computer and no card shuffling.
+- **From GLIDE Studio** (4.0 and later). Plug GLIDE into a computer, open [studio.atomiccreations.co](https://studio.atomiccreations.co) in Chrome or Edge, then Menu → **Your GLIDE** → **Update GLIDE**. About a minute, and your sounds and settings stay. See [docs/updating.md](docs/updating.md).
+
+### GLIDE Studio
+
+GLIDE Studio is the at-home half of GLIDE, free, in your browser. Plug GLIDE
+into a computer with the USB-C cable from its box and open Studio in Chrome
+or Edge (Windows, Mac, Linux, ChromeOS). Not Safari or Firefox; phones are untested, and updating cannot work on one.
+
+What it does:
+
+- backing tracks: pick one and GLIDE plays the chords on its own sound while
+  you play anything on top, on keys that have no wrong notes;
+- every sound setting as a live knob, while you play;
+- a tape that keeps everything you play, with clips you can arrange and export
+  as MIDI;
+- backing from your own phrase: play a line and Studio suggests chords that
+  fit it;
+- a sound browser: find a sound by name or tag, star favourites, and start
+  from the built-in sounds or First Light, 22 new sounds made for Studio;
+- sharing: a sound link, a sound card (a picture of a sound) and a take card
+  (a picture of a take that carries its notes), each giving the sound or the
+  clip back in Studio;
+- **Variations**: eight new sounds grown from the one you have, and **Wander**,
+  which lets the sound change by itself while you play;
+- **Show**: a light show of everything you play, in six scenes, made to be
+  filmed;
+- updates from Studio in about a minute: Studio tells you when a new GLIDE
+  is out, and brings Launcher up to date too if it needs it.
+
+Open it at **studio.atomiccreations.co** (or install it from there as an app).
+On a phone, the page offers to send you the link for later.
+Your tape, clips and kept sounds stay on this computer.
+
+On an older GLIDE? Studio puts 4.0 on it too: plug it in, press **Update**,
+pick **GLIDE** when the browser asks. It makes room and brings Launcher up to
+date by itself. The card (see Updating above) still works as before. The full
+guide is in the [manual](docs/manual.md#glide-studio).
 
 ## The first five minutes
 
@@ -100,6 +137,7 @@ There's a full HOW TO PLAY screen on the device itself (settings → *How to pla
  `     restart (HOLD ~0.7s)  fn (hold)    quick-edit layer
  tab   settings             shift (hold) momentary chromatic
  ctrl/opt volume -/+ (left thumb)        alt loop pedal (left thumb)
+ shift+ctrl/opt jam volume -/+ (the backing on its own)
 
  fn + q..p         : switch between the ten sounds, live
  fn + shift + q..p : save your current tweaks over that slot
@@ -141,7 +179,11 @@ Everything past that (the looper's overdub stack, the auto-progression, the mod 
 
 ### Recently
 
-- **USB MIDI, as a beta.** A second download on the release page, `GLIDE-MIDI.bin`, makes GLIDE a USB MIDI device: clock in and out, notes in from a keyboard or DAW (snapped into GLIDE's key), notes out to other synths and VSTs, tilt as the mod wheel. The normal `GLIDE.bin` and Launcher OTA are unchanged. Details in the [manual](docs/manual.md).
+- **GLIDE Studio.** A free companion in your browser: backing tracks to play over, every sound setting as a live knob, a tape that keeps everything you play, Variations, a light show, and updates in about a minute. See [GLIDE Studio](#glide-studio).
+- **Jam volume.** `shift`+`ctrl`/`opt` turns the backing up or down on its own: the drones, the chords, the arp and the loop. It works any time, even after you switch to a new solo sound, and settings → *Jam volume* keeps it between sessions.
+- **A factory reset starts over.** Hold `backspace` during the boot splash, through the red bar: settings and the ten slots go back to new (your library on the card is never touched), the tour and tips come back, and GLIDE starts in Basic. *Reset defaults* in settings still keeps all of that.
+- **Tilt to pitch, if you want it.** A last tilt route bends the notes as you lean, with a dead zone so normal handling stays in tune. Never on unless you choose it (Advanced).
+- **USB MIDI, built in.** Since 4.0 GLIDE is a USB MIDI device out of the box, no separate download: clock in and out, notes in from a keyboard or DAW (snapped into GLIDE's key), notes out to other synths and VSTs, tilt as the mod wheel. Details in the [manual](docs/manual.md).
 - **Auto key lands somewhere safe.** LISTEN still names the key and mode it hears, and now drops you on that key's pentatonic, so the first thing you play over the song lands clean. `space` on the card walks the fixes, major/minor flip first.
 - **Ten new kinds of sound.** Randomize can now roll mallets, electric piano, glass, reed, flute, sitar, swells, tape, phase sweeps and hard-sync leads. *Roll family*, right above Randomize, keeps it in the family you pick.
 - **Oscillator color.** FM, FM bell, Casio CZ style phase distortion, a wavefolder, hard sync and ring mod, with depth that follows each note's envelope (Advanced, settings → TONE).
